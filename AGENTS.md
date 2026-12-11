@@ -18,3 +18,7 @@ Every future assignment must satisfy the [assignment brief requirements](docs/AS
 2. Ask the learner to explain relevant behavior and trade-offs. Reviewable code can demonstrate implementation. Independence, explanations, and troubleshooting require their own evidence.
 3. Append to the review log after every review. Record findings, demonstrated knowledge, and the next action. Update assignment status, continuity, and tracker evidence or mastery as warranted. Record when no evidence supports a level change.
 4. Cite review entries and file locations for mastery changes. Keep historical assessments and prior reviews intact. Use new dated entries to record corrections and reassessments.
+
+## Educational review gate
+
+Every finding must explain the existing approach, a recommended best-practice alternative (small illustrative snippets are allowed during review), why it is preferable, and the underlying concept. Do not implement new features. Implementation completion alone does not authorize the next assignment: conduct a learner explanation check, record evidence and remaining gaps, and explicitly decide readiness first. Do not confuse assisted implementation with independent mastery.
