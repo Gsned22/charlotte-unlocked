@@ -19,22 +19,22 @@ Each row starts at level 0 pending concept-specific evidence. A dash means no ev
 | --- | ---: | --- | --- | --- | --- |
 | JSX | 0 | Core | R01 shows JSX attributes rendered through a card component | 01 | — |
 | Components | 0 | Core | R01 shows one reusable card component | 01 | — |
-| Props | 0 | Core | R01 shows the parent supplying values that the card reads | 01 | — |
+| Props | 2 | Core | R01 source; R05 correctly explained parent-to-child inputs | 01 | Retest read-only inputs and component interface trade-offs |
 | Composition | 0 | Core | R01 shows the page composing six card instances | 01 | — |
-| Keys | 0 | Core | R03 shows each mapped card keyed by its stable resource ID | 01 | Explain how the key preserves identity when items move |
+| Keys | 1 | Core | R03 implementation; R05 partial explanation of reconciliation | 01, 02 | Key is not forwarded as a prop; retest identity when filtering |
 | Conditional rendering | 0 | Core | — | 01 | — |
 
 ## Rendering and identity
 
 | Concept | Level | Priority | Supporting evidence | Assignment | Outstanding weaknesses |
 | --- | ---: | --- | --- | --- | --- |
-| Parent-triggered rendering | 0 | High | — | 02, 10 | — |
-| Reconciliation | 0 | High | — | 02, 10 | — |
+| Parent-triggered rendering | 2 | High | R05 correctly explained ordinary child rendering when parent renders | 02, 10 | Observe in Assignment 02; distinguish memoization |
+| Reconciliation | 1 | High | R05 partial key/identity explanation | 02, 10 | Explain matching and preservation |
 | Virtual DOM | 0 | High | — | 02, 10 | — |
 | Fiber | 0 | High | — | 02, 10 | — |
-| Render phase | 0 | High | — | 02, 10 | — |
-| Commit phase | 0 | High | — | 02, 10 | — |
-| Component identity | 0 | High | — | 02, 10 | — |
+| Render phase | 1 | High | R05 recognizes rendering need not change DOM | 02, 10 | Explain component execution versus commit |
+| Commit phase | 1 | High | R05 partial render/DOM explanation | 02, 10 | Explain DOM mutation and commit |
+| Component identity | 1 | High | R05 partial key and unmount explanation | 02, 10 | Distinguish removal from tree from array removal |
 | Purity | 0 | High | — | 02, 10 | — |
 | Abandoned renders | 0 | High | — | 02, 10 | — |
 
@@ -47,7 +47,7 @@ Each row starts at level 0 pending concept-specific evidence. A dash means no ev
 | Functional updates | 0 | High | — | 02, 03 | — |
 | Immutability | 0 | High | — | 02, 03 | — |
 | Structural sharing | 0 | High | — | 02, 03 | — |
-| Derived state | 0 | High | R04 shows the count derived from the dataset during render | 01, 02, 03 | Explain how a filtered count follows the displayed list |
+| Derived state | 1 | High | R04 count implementation; R05 partial explanation | 01, 02, 03 | Explain redundant state, synchronization risk and extra renders |
 | Referential equality | 0 | High | — | 03, 10 | — |
 
 ## Hooks and lifecycle
