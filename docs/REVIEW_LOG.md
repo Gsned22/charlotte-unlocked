@@ -30,6 +30,13 @@ Append a dated entry for each review, including follow-ups.
 - **Verification** — The saved page reads the resource count from the same data it maps into cards. TypeScript and lint pass. The learner reported keyboard focus and link activation working. Source inspection shows a fluid page container and cards in normal flow without fixed widths. Exact viewport sizes and browser layout were not independently verified.
 - **Outcome** — Assignment 01 marked complete based on the source and learner checks. Assignment 02 remains planned. Updated count evidence without changing mastery levels.
 
+## R05 — 2026-12-11 — Assignment 01 educational review
+
+- Source reviewed: main tree 8f44b905452a26a70f939d4ce03b3245a6ff1134; App.tsx, components/resourceCard.tsx, types/resource.ts, data/resources.ts and CSS. No independent runtime or lint execution in this review; R04 reports passing checks.
+- Learner answers: props and parent-triggered rendering correct; keys/reconciliation, derived values, render versus commit partially correct. Key is not a forwarded prop; redundant state risks inconsistency and extra updates; unmount means removal from the React tree. Explained these distinctions and rest/destructuring/spread trade-offs. No independent mastery inferred.
+- Recommendations: destructure named props or accept props directly; prefer a narrow card interface when ID is unused; spread only when the interface intentionally matches data. Keep derived counts out of state. Starter CSS cleanup deferred.
+- Outcome: educational review complete; advance to Assignment 02 with spaced retesting of keys, identity, derived values and render/commit. Props and parent-triggered rendering reach level 2; partial topics need further learning.
+
 ## Entry template
 
 - **Review ID, date, and assignment**
