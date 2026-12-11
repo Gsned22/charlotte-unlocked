@@ -1,11 +1,5 @@
 # Continuity
 
-Updated 2026-12-10.
+Updated 2026-12-11.
 
-## Current state
-
-Assignment 01 is complete. TypeScript and lint pass. The learner confirmed keyboard navigation and link activation. See [review R04](REVIEW_LOG.md#r04--2026-12-10--assignment-01-completion-review).
-
-## Next steps
-
-Prepare the full brief for Assignment 02, search and category filtering, using the [assignment brief requirements](ASSIGNMENTS.md#assignment-brief-requirements). Assignment 02 remains planned until issued.
+Assignment 01 implementation and educational review complete (R04, R05). TypeScript/lint pass per R04; not independently rerun by mentor. Props and parent-triggered rendering explained correctly; keys, derived values, render/commit need spaced practice. Next: Assignment 02 search and category filtering; implement independently, then submit for source review and explanation check before advancing. See ASSIGNMENTS.md.
