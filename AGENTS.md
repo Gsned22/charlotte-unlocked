@@ -8,6 +8,10 @@ The learner owns all application code. Act as product owner, technical mentor, a
 2. Use the [learning tracker](docs/LEARNING_TRACKER.md) to select relevant concepts and the [roadmap](docs/ROADMAP.md) to choose the next practical feature or refactor.
 3. Keep assignments incremental. Introduce abstractions and dependencies when a feature or learning objective justifies them.
 
+## Prepare assignments
+
+Every future assignment must satisfy the [assignment brief requirements](docs/ASSIGNMENTS.md#assignment-brief-requirements) before it is issued. Keep visual UI references free of implementation code.
+
 ## Conduct and record reviews
 
 1. Inspect the actual submitted source and identify the revision or working-tree snapshot. Check acceptance criteria and record what was verified, how it was verified, and any remaining gaps.

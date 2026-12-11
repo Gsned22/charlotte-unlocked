@@ -1,8 +1,18 @@
 # Assignments
 
+## Assignment brief requirements
+
+Include all five items in every future assignment brief before issuing it.
+
+1. **Visual UI reference** — Embed or link to a screenshot, mockup, or wireframe showing the intended interface and relevant states. For a refactor, show the interface the learner should preserve. Keep implementation code out of the reference.
+2. **Functional requirements** — Specify what the feature must do from the resident’s perspective.
+3. **Acceptance criteria** — Define observable checks that determine whether the assignment is complete.
+4. **Scope restrictions** — Identify what is out of scope and any constraints on dependencies or changes.
+5. **Estimated development time** — Give an approximate range for the learner’s implementation and self-checks.
+
 ## Assignment 01 — Static resource directory
 
-**Status** — Active
+**Status** — Complete
 
 Build a directory that lets residents scan six Charlotte resources and visit the organizations that provide them.
 
@@ -20,7 +30,7 @@ For review, share the source and the viewport sizes checked. Be ready to explain
 
 ## Planned assignments
 
-These requirements and acceptance checks are provisional. Refine them using review evidence before activating each assignment.
+These are provisional planning entries. Use review evidence to develop each into a complete assignment brief before activation.
 
 | Assignment | Status | Requirement | Acceptance check |
 | --- | --- | --- | --- |

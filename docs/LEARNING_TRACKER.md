@@ -17,11 +17,11 @@ Each row starts at level 0 pending concept-specific evidence. A dash means no ev
 
 | Concept | Level | Priority | Supporting evidence | Assignment | Outstanding weaknesses |
 | --- | ---: | --- | --- | --- | --- |
-| JSX | 0 | Core | — | 01 | — |
-| Components | 0 | Core | — | 01 | — |
-| Props | 0 | Core | — | 01 | — |
-| Composition | 0 | Core | — | 01 | — |
-| Keys | 0 | Core | — | 01 | — |
+| JSX | 0 | Core | R01 shows JSX attributes rendered through a card component | 01 | — |
+| Components | 0 | Core | R01 shows one reusable card component | 01 | — |
+| Props | 0 | Core | R01 shows the parent supplying values that the card reads | 01 | — |
+| Composition | 0 | Core | R01 shows the page composing six card instances | 01 | — |
+| Keys | 0 | Core | R03 shows each mapped card keyed by its stable resource ID | 01 | Explain how the key preserves identity when items move |
 | Conditional rendering | 0 | Core | — | 01 | — |
 
 ## Rendering and identity
@@ -47,7 +47,7 @@ Each row starts at level 0 pending concept-specific evidence. A dash means no ev
 | Functional updates | 0 | High | — | 02, 03 | — |
 | Immutability | 0 | High | — | 02, 03 | — |
 | Structural sharing | 0 | High | — | 02, 03 | — |
-| Derived state | 0 | High | — | 02, 03 | — |
+| Derived state | 0 | High | R04 shows the count derived from the dataset during render | 01, 02, 03 | Explain how a filtered count follows the displayed list |
 | Referential equality | 0 | High | — | 03, 10 | — |
 
 ## Hooks and lifecycle
@@ -138,7 +138,7 @@ Each row starts at level 0 pending concept-specific evidence. A dash means no ev
 
 | Concept | Level | Priority | Supporting evidence | Assignment | Outstanding weaknesses |
 | --- | ---: | --- | --- | --- | --- |
-| TypeScript props | 0 | Core | — | 01 | — |
+| TypeScript props | 0 | Core | R03 shows the card and dataset using the same Resource type | 01 | Explain how the shared type keeps data and props consistent |
 | Generics | 0 | Core | — | 01, 11, 12 | — |
 | Typed refs | 0 | Core | — | 11 | — |
 | Discriminated unions | 0 | Core | — | 01, 11, 12 | — |
