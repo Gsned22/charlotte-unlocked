@@ -28,13 +28,33 @@ Build a directory that lets residents scan six Charlotte resources and visit the
 
 For review, share the source and the viewport sizes checked. Be ready to explain the card boundary, key choice, and count derivation.
 
+## Assignment 02 — Search and category filtering
+
+**Status:** Active. Estimated learner time: 25–40 minutes.
+
+Visual wireframe (preserve existing cards):
+
+```text
+Charlotte Unlocked
+Explore public resources
+Search [ library          ]
+Category [ Education    v ]  [Clear filters]
+Showing 2 of 6 resources
+[ Library digital resources ]
+[ Library maker experiences ]
+
+No matches state: No resources found. [Clear filters]
+```
+
+Requirements and acceptance checks: case-insensitive text search across name and description; category selector with All and categories from the dataset; both filters combine; visible count matches filtered results and total stays six; empty state with clear/reset action; accessible labeled controls; preserve working resource links and stable keys. Test initial, search-only, category-only, combined, no-match and reset states. No Redux, Context, API, effects for derived filtering, or new dependencies. Push implementation and request mentor review. Revisit keys, derived data, rendering vs commit, controlled inputs and state ownership during review.
+
 ## Planned assignments
 
 These are provisional planning entries. Use review evidence to develop each into a complete assignment brief before activation.
 
 | Assignment | Status | Requirement | Acceptance check |
 | --- | --- | --- | --- |
-| 02 | Planned | Add text search and category filtering. | Both controls work together. The count and empty state follow the visible results. |
+| 02 | Active | Add text search and category filtering. | Both controls work together. The count and empty state follow the visible results. |
 | 03 | Planned | Save favorites and group resources into collections. | Resources can be added and removed without duplicate entries. |
 | 04 | Planned | Persist saved resources and extract reusable hook logic. | Saved data survives refresh and invalid stored data has a recovery path. |
 | 05 | Planned | Add a resource details route. | Direct navigation, refresh, and unknown resource IDs produce usable screens. |
