@@ -6,7 +6,6 @@ function App() {
   const resourceList = resources.map((resource) => {
     return (
       <ResourceCard
-        id={resource.id}
         key={resource.id}
         name={resource.name}
         description={resource.description}

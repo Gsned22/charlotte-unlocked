@@ -1,12 +1,20 @@
 import type { Resource } from "../types/resource";
 
-export default function ResourceCard({ ...props }: Resource) {
+type ResourceCardProps = Omit<Resource, "id">;
+
+export default function ResourceCard({
+  name,
+  description,
+  category,
+  cost,
+  website,
+}: ResourceCardProps) {
   return (
     <div>
-      <a href={props.website}>{props.name}</a>
-      <div>{props.category}</div>
-      <div>{props.description}</div>
-      <div>{props.cost}</div>
+      <a href={website}>{name}</a>
+      <div>{category}</div>
+      <div>{description}</div>
+      <div>{cost}</div>
     </div>
   );
 }
