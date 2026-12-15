@@ -71,8 +71,8 @@ Each row starts at level 0 pending concept-specific evidence. A dash means no ev
 
 | Concept | Level | Priority | Supporting evidence | Assignment | Outstanding weaknesses |
 | --- | ---: | --- | --- | --- | --- |
-| Controlled inputs | 0 | Core | — | 02 | — |
-| Uncontrolled inputs | 0 | Core | — | 02 | — |
+| Controlled inputs | 1 | Core | R17 reset explanation, src/App.tsx:14–17,57 and src/components/searchBar.tsx:14–15 | 02, 03 | Trace typing through onChange to parent state |
+| Uncontrolled inputs | 1 | Core | R19 misclassified a field retaining value, src/components/searchBar.tsx:14–15 and src/App.tsx:57 | 02, 03 | Compare value and defaultValue |
 | SyntheticEvent | 0 | Core | — | 02 | — |
 | Event propagation | 0 | Core | — | 02 | — |
 | target | 0 | Core | — | 02 | — |

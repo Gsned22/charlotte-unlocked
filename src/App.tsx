@@ -1,27 +1,36 @@
 import { useState } from "react";
 import "./App.css";
+import SearchBar from "./components/reusable/searchBar";
+import CategoryFilter from "./components/reusable/categoryFilter";
 import ResourceCard from "./components/resourceCard";
 import { resources } from "./data/resources";
 
-const categories = [...new Set(resources.map((resource) => resource.category))];
+const allCategories = "All";
+const categoryOptions = [
+  allCategories,
+  ...new Set(resources.map((resource) => resource.category)),
+].map((category) => ({ label: category, value: category }));
 
 function App() {
   const [searchValue, setSearchValue] = useState("");
-  const [selectedCategoryFilter, setSelectedCategoryFilter] = useState("All");
+  const [selectedCategoryFilter, setSelectedCategoryFilter] =
+    useState(allCategories);
 
   function clearFilters() {
     setSearchValue("");
-    setSelectedCategoryFilter("All");
+    setSelectedCategoryFilter(allCategories);
   }
 
   const searchTerms = searchValue.toLowerCase().match(/\S+/g) ?? [];
   const filteredResources = resources.filter((resource) => {
     const searchableText =
       `${resource.name} ${resource.description} ${resource.category}`.toLowerCase();
-    const matchesSearch = searchTerms.every((term) => searchableText.includes(term));
+    const matchesSearch = searchTerms.every((term) =>
+      searchableText.includes(term),
+    );
 
     const matchesCategory =
-      selectedCategoryFilter === "All" ||
+      selectedCategoryFilter === allCategories ||
       resource.category === selectedCategoryFilter;
 
     return matchesSearch && matchesCategory;
@@ -52,31 +61,18 @@ function App() {
           </p>
         </div>
       </section>
-      <div>
-        <label>
-          Search Resources{" "}
-          <input
-            type="search"
-            placeholder="Try tennis, audiobooks, or cycling..."
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-          />
-        </label>
-      </div>
-      <label>
-        Category
-        <select
-          value={selectedCategoryFilter}
-          onChange={(e) => setSelectedCategoryFilter(e.target.value)}
-        >
-          <option value="All">All</option>
-          {categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SearchBar
+        label="Search Resources"
+        placeholder="Try tennis, audiobooks, or cycling..."
+        value={searchValue}
+        onChange={setSearchValue}
+      />
+      <CategoryFilter
+        label="Category"
+        options={categoryOptions}
+        value={selectedCategoryFilter}
+        onChange={setSelectedCategoryFilter}
+      />
       <button type="button" onClick={clearFilters}>
         Clear filters
       </button>

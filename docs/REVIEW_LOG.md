@@ -101,3 +101,34 @@ Append a dated entry for each review, including follow-ups.
 - Working tree over 65612b7, src/App.tsx 39936c43 and src/test/App.test.tsx a8e92af1. Assistant replaced three TODOs and implemented the missing behavior at learner request. Resetting both controlled values restores the derived list and count without separate result state. Removed unnecessary form submission for live search.
 - npm run test:run went from 17 passing and three new failures to 20 passing. Tests verify the message appears and disappears, search-only reset, and combined reset from zero to six. TypeScript, lint and diff checks passed. No browser layout or external link checks in this pass.
 - No independent learner explanation or mastery change. Assignment 02 remains active pending explanation of controlled inputs, derived results, render/commit and stable keys. No advancement.
+
+## R16 — 2026-12-15 — Assignment 03 filter extraction
+
+- Waymark React base 6 records Assignment 02 complete with assistance and 03 active. Working tree over 8ee4bac. Inspected src/App.tsx (79aa1a3d, lines 11–29 and 57–63), src/components/searchBar.tsx (f0f55c43, lines 14–15) and categoryFilter.tsx (ae5a14fa, lines 12–13). Learner chose parent ownership and directed the test split. Assistant implemented it. Prior verification on this refactor passed 22 Vitest tests across three files, TypeScript and lint.
+- Learner identified synchronization as a goal. The two filters vary independently. Keep one source of truth per value in App so each displayed control and the results agree after reset. Duplicating state in children would require coordinating updates. Next ask the learner to trace a reset through props. Partial explanation only, no mastery change or advancement.
+
+## R17 — 2026-12-15 — Controlled search reset
+
+- Rechecked R16 working-tree blobs src/App.tsx 79aa1a3d (14–17, 57) and src/components/searchBar.tsx f0f55c43 (14–15). Learner correctly connected the parent rerender to the new empty value. Make the value prop explicit in the explanation because a rerender with the same value preserves the text.
+- Controlled inputs 0 to 1 for partial explanation after prompting. Ready to continue Assignment 03. Check the reverse path from typing to parent state before crediting a full explanation. No independent implementation assessed.
+
+## R18 — 2026-12-15 — Search callback
+
+- Rechecked src/App.tsx 79aa1a3d (11, 57) and src/components/searchBar.tsx f0f55c43 (14–15). Learner called the update “prop bubbling.” Use “callback prop” because SearchBar explicitly calls the setter supplied by App with the input text. Event bubbling describes how an event reaches ancestor handlers.
+- Controlled inputs remains at 1. Check whether the learner can predict what happens if the callback is never called. Continue Assignment 03.
+
+## R19 — 2026-12-15 — Input without a change handler
+
+- Verified by source inspection against R18 blobs src/App.tsx (11, 15, 57) and src/components/searchBar.tsx (14–15). Learner correctly predicted that typing would stop updating parent state, but classified the field as uncontrolled. Its string value prop still controls the text. Keep the callback for editable search so typing updates the same state used for filtering.
+- Controlled inputs stays at 1. Uncontrolled inputs moves from 0 (untested) to 1 (needs learning). Next check who owns the displayed text when only defaultValue is supplied. Continue Assignment 03.
+
+## R20 — 2026-12-15 — Reset with defaultValue
+
+- Inspected unchanged R19 blobs src/App.tsx (11–20, 57–63) and src/components/searchBar.tsx (14–15). Learner correctly predicted the uncontrolled field would retain typed text. The effect on results was unspecified. With defaultValue and the existing callback, App still resets both filters and restores all six results. Keep value so the field reflects the same state as the results.
+- No level change. Continue Assignment 03 and revisit ownership when a filtered card unmounts.
+
+## R21 — 2026-12-15 — Assignment 03 design review
+
+- Inspected working tree over 8ee4bac, src/App.tsx d668967d, src/components/resourceCard.tsx 73741a1e and src/components/reusable/categoryFilter.tsx 1039d90b against Waymark cu-03 revision 1. Design only. No feature tests run.
+- Learner proposed reusable summaries and buttons, App ownership, a possible hash and per-filter checks. Reuse the existing configurable select for the four views. Derive totals from all memberships to include hidden resources. Recommend sets of stable IDs for unique, independent membership. Add interaction scenarios because isolated filters cannot establish preservation across unmounts.
+- Ready to refine design. Ask learner to trace hiding and restoring a saved resource and specify expected counts. No mastery change pending explanation and implementation evidence.
