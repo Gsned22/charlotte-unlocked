@@ -45,3 +45,59 @@ Append a dated entry for each review, including follow-ups.
 - **Findings and follow-up actions**
 - **Demonstrated knowledge and supporting evidence**
 - **Tracker changes and assignment outcome**
+
+## R06 — 2026-12-14 — Assignment 02 in-progress review
+
+- Working tree over 65612b7, SHA-1 snapshots src/App.tsx b4e41730 and src/test/App.test.tsx 4e77aac5. Checked src/data/resources.ts and src/types/resource.ts. tsc -b reported six diagnostics. Focused Vitest count test failed before typing at the named searchbox query, with a controlled input warning and cleanup failure. Other criteria untested.
+- App.tsx lines 9–15 type the entire hook pair as an array, losing element inference. Derive matches from the original typed data during render instead of duplicating state and returning a method as effect cleanup. Use matches for cards and visible count, preserving the original total (line 34). Remove unused setter and test describe import to clear unused declarations.
+- Lines 39–43 mix controlled and uncontrolled props. Keep value/onChange, use placeholder for hints and a labeled search input for accessible role/name discovery.
+- Search state wiring and assisted interaction test visible. Explanation pending about clearing a narrowed search. No mastery changes or advancement. Retry focused test after fixes.
+
+## R07 — 2026-12-14 — Assignment 02 search follow-up
+
+- Working tree over 65612b7, SHA-1 snapshots src/App.tsx 2303aab0 and src/test/App.test.tsx 4e77aac5. tsc -b reports implicit any (App line 10, receives a string) and unused describe (test line 3, remove). Focused Vitest count test still stops before typing. Use a labeled search input and placeholder to resolve role/name lookup and controlled input warning.
+- Effect removed. App lines 8–19 discard the predicate result, read the prior render’s query and narrow previous results. Return a boolean for name or description and derive matches from original data each render so clearing restores cards. Use matches for visible count and original length for total (line 38).
+- Next validate typing and clearing, explain state snapshots. Other criteria unverified. No new explanation evidence, mastery changes or advancement.
+
+## R08 — 2026-12-14 — Assignment 02 search query
+
+- Working tree over 65612b7, SHA-1 snapshots src/App.tsx 36ce5fad and src/test/App.test.tsx a5e07f98. tsc -b passed. Vitest App file reported 13 passes and one failure at line 15 before typing. Result count after typing remains unverified.
+- App lines 42–48 expose an unnamed textbox. Use HTML type search for the implicit searchbox role and associate a visible label for the accessible name. HTML name identifies submitted form data.
+- Lines 7–18 and 37 now derive cards and count from the same filtered array after coaching. Retry test and explain role versus accessible name. No independent explanation or mastery change. Assignment remains active.
+
+## R09 — 2026-12-14 — Combined filter test design
+
+- Static check over 65612b7, src/test/App.test.tsx a6844cd4 line 90 and src/data/resources.ts ef854a27 lines 15 and 31. Explore matches two descriptions, so expect two before choosing Education and only Maker Experiences afterward. Checking identity and count distinguishes the intersection from either filter alone.
+- Observed use of awaited typing. Next exercise the separate category selector and explain why both constraints matter. No runtime check, mastery change or advancement.
+
+## R10 — 2026-12-14 — Category work in progress
+
+- Working tree over 65612b7, src/App.tsx 93c32ed0 and src/test/App.test.tsx cf0c5a52. tsc -b reports seven errors including unused test variables. Focused Vitest filtered-by-category case fails during render at App line 17 before selection.
+- Lines 10–26 call a standalone function as an array method and restart from all resources. Chain filter predicates to preserve the intersection, treating All as unrestricted. Use unique category strings as option labels, keys and JSX values. Lines 68–78 send option elements to string state. A controlled single select matches the combobox test and yields one string.
+- Test expectations need two links for Education or Explore alone and one for both. Verify initial options without a click. Next explain why All preserves text matches and retry. No independent explanation or mastery change. Assignment remains active.
+
+## R11 — 2026-12-14 — Guided category correction
+
+- Static read over 65612b7, src/App.tsx 3e9f5fd3 and src/test/App.test.tsx cf0c5a52. Invalid method call removed, but the standalone category function never affects the mapped array. Combine both predicates so count and cards agree. Select a single string from unique category options to match state and combobox semantics.
+- Provided direct guidance for Explore plus Education. Learner implementation, runtime checks and explanation pending. No mastery change or advancement.
+
+## R12 — 2026-12-14 — Assisted category implementation
+
+- At learner request, assistant implemented filtering and tests over 65612b7 (src/App.tsx 079be45f, src/test/App.test.tsx 7a0adcfb). Replaced disconnected category logic with one intersection and a controlled single select so All preserves the query.
+- Three category cases failed before implementation. TypeScript, lint and full Vitest passed after changes. Of 14 passing cases, four empty callbacks provide no unmatched or reset evidence. Those behaviors and learner explanation remain pending. No independent mastery change or advancement.
+
+## R13 — 2026-12-14 — Assisted multiword search
+
+- Working tree over 65612b7, src/App.tsx a96df154 and src/test/App.test.tsx ced9e94a. Assistant replaced contiguous phrase matching with every whitespace-separated term matching within the same resource across name, description and category. This allows reordered terms while preserving the category constraint.
+- Focused test failed before changes. Afterward TypeScript, lint and all 15 Vitest cases passed, including reordered mixed-case terms, extra spaces, an incompatible term and clearing input. Four existing callbacks remain empty. No independent explanation or mastery change. Assignment remains active.
+
+## R14 — 2026-12-14 — Multiword test coverage
+
+- Working tree over 65612b7, src/App.tsx a96df154 and src/test/App.test.tsx 54bf6c96. Assistant added parameterized order and cross-field examples, whitespace, category retention and a zero-result count. Separate cases identify failing inputs. Empty callbacks counted as passing, so three pending message and reset cases now use test.todo.
+- Vitest 17 passed, 3 todo. TypeScript, lint and diff checks passed. No application changes. Explain why every accepts an empty array and rejects terms spread across cards. No new learner evidence or advancement.
+
+## R15 — 2026-12-15 — Assisted empty state and reset
+
+- Working tree over 65612b7, src/App.tsx 39936c43 and src/test/App.test.tsx a8e92af1. Assistant replaced three TODOs and implemented the missing behavior at learner request. Resetting both controlled values restores the derived list and count without separate result state. Removed unnecessary form submission for live search.
+- npm run test:run went from 17 passing and three new failures to 20 passing. Tests verify the message appears and disappears, search-only reset, and combined reset from zero to six. TypeScript, lint and diff checks passed. No browser layout or external link checks in this pass.
+- No independent learner explanation or mastery change. Assignment 02 remains active pending explanation of controlled inputs, derived results, render/commit and stable keys. No advancement.
